@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amrin Sazia portfolio</title>
+<meta name="claude:search" content="A personal portfolio for an undergraduate researcher in glaciology and applied mathematics. A drone video glides toward a snow-capped summit behind a giant serif word while the introduction fades in, followed by research notes on ice-flow modelling and numerical methods, fieldwork, key figures, skills, honours and contact links. Dark cinematic hero, light ivory sections; also known as an academic portfolio or research CV site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#E4ECEE; --paper:#F4F6F3; --ink:#0E1E26; --ink-2:#2C3F49; --ink-3:#4E626C;
+  --line:rgba(14,30,38,.14); --ghost:#B7D7ED; --sky:#5FA6D8; --veil:#08131D; --hi:#EEF5F8; --hi-2:#B9CDD8;
+  --deep:#1B4B66; --ice:#2F8FB5; --ice-2:#8FD0E4; --teal:#1E7C80; --frost:#CFE7EF;
+  --panel:#0D1B22; --panel-2:#162A33;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+  --sans:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:8px}
+.mono{font:500 10px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;background:var(--bg)}
+#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0;background:var(--veil)}
+.word{position:absolute;left:0;right:0;top:20vh;z-index:1;margin:0;text-align:center;pointer-events:none;
+  font:400 clamp(90px,14.5vw,270px)/.8 var(--serif);text-transform:uppercase;color:var(--ghost);
+  mix-blend-mode:lighten;opacity:0;letter-spacing:.01em;white-space:nowrap;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,.6) 92%,rgba(0,0,0,.35) 100%);
+          mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,.6) 92%,rgba(0,0,0,.35) 100%);
+  transition:opacity 1.6s var(--ease),letter-spacing 2.4s var(--ease)}
+.hero.is-playing .word{opacity:1;letter-spacing:-.02em}
+.hero.is-settled .word{opacity:0;transition:opacity 1.4s var(--ease)}
+.veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:
+  linear-gradient(90deg,color-mix(in srgb,var(--veil) 82%,transparent) 0%,color-mix(in srgb,var(--veil) 40%,transparent) 30%,transparent 44%),
+  linear-gradient(270deg,color-mix(in srgb,var(--veil) 70%,transparent) 0%,transparent 34%),
+  linear-gradient(180deg,color-mix(in srgb,var(--veil) 62%,transparent) 0%,transparent 13%),
+  linear-gradient(0deg,color-mix(in srgb,var(--veil) 55%,transparent) 0%,transparent 22%)}
+.hero{color:var(--hi);background:var(--veil)}
+.hero .eyebrow,.hero .lede,.hero .trust,.hero .strip .sp,.hero .ctr{color:var(--hi-2)}
+.hero .strip .sp em{color:var(--hi)}
+.hero h1 em{color:var(--ice-2)}
+.hero .strip{border-top-color:rgba(255,255,255,.16)}
+.hero .avs span{border-color:var(--veil)}
+.hero .playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;display:none}
+.hero .playbtn.show{display:inline-flex}
+.ui{position:relative;z-index:3;height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:0 clamp(16px,3.2vw,48px)}
+
+.rv{opacity:0;transform:translateY(18px);filter:blur(6px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--d) * 90ms)}
+.is-revealed .rv{opacity:1;transform:none;filter:none}
+
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 14px var(--sans);letter-spacing:.22em}
+.brand svg{width:26px;height:30px}
+.links{display:flex;gap:30px}
+.links a,.signin{text-decoration:none;color:var(--hi-2);font:500 11px var(--mono);letter-spacing:.16em}
+.links a:hover,.signin:hover{color:#fff}
+.right{display:flex;align-items:center;gap:22px}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 20px;border-radius:999px;border:0;text-decoration:none;cursor:pointer;font:600 11px var(--mono);letter-spacing:.16em}
+.pill.dark{background:var(--hi);color:var(--ink)}
+
+.stage{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.copy{max-width:470px;margin-top:76px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--ink-2)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+h1{font:400 clamp(44px,5vw,76px)/.95 var(--serif);margin:18px 0 18px;letter-spacing:-.01em}
+h1 em{color:var(--ice);font-style:italic}
+.lede{font-size:15px;color:var(--ink-2);margin:0 0 28px;max-width:40ch}
+.ctas{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 8px 0 24px;border-radius:999px;text-decoration:none;color:#fff;font:600 15px var(--sans);
+  background:linear-gradient(135deg,var(--deep),var(--ice) 70%,var(--ice-2));box-shadow:0 14px 30px -12px rgba(27,75,102,.6);transition:transform .3s var(--ease)}
+.cta:hover{transform:translateY(-2px)}
+.cta i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);font-style:normal}
+.watch{font-weight:600;text-underline-offset:5px}
+
+.side{width:min(400px,34vw);display:grid;gap:18px;margin-top:200px}
+.trust{display:flex;align-items:center;gap:14px;color:var(--ink-2)}
+.avs{display:flex}
+.avs span{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);margin-left:-9px}
+.avs span:first-child{margin-left:0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.card{border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,var(--panel-2),var(--panel));color:#E8F2F5;border-radius:22px;padding:14px;display:grid;gap:12px;box-shadow:0 30px 60px -24px rgba(8,22,30,.55),0 2px 6px rgba(8,22,30,.2)}
+.card+.card{margin-top:18px}
+.card .mono{color:#8FB0BD;font-size:9px}
+.thumb{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 30% 30%,var(--ice),transparent 60%),radial-gradient(circle at 75% 80%,var(--teal),var(--deep))}
+.thumb canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s var(--ease)}
+.thumb canvas.on{opacity:1}
+.thumb p{position:absolute;left:0;right:0;bottom:0;margin:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(8,20,28,.85));font:500 9px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.stat{font:400 30px/1 var(--serif)}
+.dots{display:flex;gap:5px}
+.dots b{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dots b:first-child{background:var(--ice-2)}
+
+.strip{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0 22px;border-top:1px solid var(--line)}
+.strip .sp{display:flex;align-items:baseline;gap:12px;color:var(--ink-2)}
+.strip .sp em{font:italic 400 20px var(--serif);color:var(--ink);letter-spacing:0;text-transform:none}
+.frost{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);color:#fff}
+
+/* ---------- field notes ---------- */
+.why{position:relative;background:linear-gradient(180deg,var(--veil),var(--paper) 220px);padding:250px clamp(16px,3.2vw,48px) 0}
+.wrap{max-width:1240px;margin:0 auto}
+.whyhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:56px}
+.kicker{color:var(--ink-2);margin-bottom:22px}
+.kicker b{color:var(--ice);font-weight:500}
+h2{font:400 clamp(40px,5.2vw,78px)/.95 var(--serif);margin:0;letter-spacing:-.01em}
+h2 em{color:var(--ice)}
+.whyhead p{font-size:16px;color:var(--ink-2);margin:0;max-width:44ch}
+.bento{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px}
+.note{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.45);border:1px solid var(--line)}
+.note.dark{grid-row:span 2;background:linear-gradient(170deg,var(--panel-2),var(--panel));color:#E8F2F5;border:0;box-shadow:0 30px 60px -28px rgba(8,22,30,.5)}
+.note.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:28px}
+.note .mono{color:var(--ink-3)}
+.note.dark .mono{color:#8FB0BD}
+.note h3{font:400 32px/1.02 var(--serif);margin:0}
+.note p{margin:0;color:var(--ink-2)}
+.note.dark p{color:#B9CFD7}
+.lesson{margin-top:auto;color:var(--ice)!important}
+.flow{margin-top:auto;width:100%;height:auto}
+.flow .prof{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 2.4s var(--ease) .4s}
+.flow .arr{opacity:0;transition:opacity .8s var(--ease) 1.8s}
+.in .flow .prof{stroke-dashoffset:0}.in .flow .arr{opacity:1}
+.sw{display:flex;gap:10px;margin-top:auto}
+.sw span{flex:1;height:64px;border-radius:14px;background-size:220% 100%;background-position:0 0;transition:background-position 1.2s var(--ease),transform .4s var(--ease)}
+.sw span:hover{background-position:100% 0;transform:translateY(-3px)}
+.rings{flex:none;width:150px;height:150px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.band{background:var(--panel);color:#E8F2F5;border-radius:26px;margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.band>div{padding:30px 28px;display:grid;gap:14px;align-content:start;border-left:1px solid rgba(255,255,255,.08)}
+.band>div:first-child{border-left:0}
+.band .mono{color:#8FB0BD}
+.band strong{font:400 44px/1 var(--serif);font-weight:400}
+.band small{font-size:13px;color:#9DB6BF}
+.ruler{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.ruler i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--deep),var(--ice-2));transition:width 2s var(--ease) .3s}
+.in .ruler i{width:var(--w,80%)}
+.pop{display:flex;gap:8px}
+.pop i{width:10px;height:10px;border-radius:50%;background:var(--ice-2);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.in .pop i{transform:scale(1)}
+.shim{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--deep),var(--ice),var(--teal),var(--ice-2),var(--deep));background-size:300% 100%;animation:shim 6s linear infinite}
+@keyframes shim{to{background-position:300% 0}}
+.gold{font-style:italic!important;color:var(--ice-2)}
+.arc path{stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.8s var(--ease) .5s}
+.in .arc path{stroke-dashoffset:0}
+.close{text-align:center;padding:96px 0 110px;display:grid;justify-items:center;gap:30px}
+.close p{font:400 clamp(30px,3.6vw,52px)/1.05 var(--serif);margin:0;max-width:22ch}
+footer{border-top:1px solid var(--line);padding:22px clamp(16px,3.2vw,48px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-3)}
+
+.up{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
+.up.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .links,.signin{display:none}
+  .hero{height:auto;min-height:100svh}
+  #vid{height:64svh;bottom:auto}
+  .word{font-size:22vw;top:12vh}
+  .veil{background:linear-gradient(0deg,var(--veil) 0%,var(--veil) calc(100% - 64svh),color-mix(in srgb,var(--veil) 0%,transparent) calc(100% - 64svh + 160px)),linear-gradient(180deg,color-mix(in srgb,var(--veil) 62%,transparent),transparent 13%)}
+  .ui{display:flex;flex-direction:column;height:auto;min-height:100svh}
+  .stage{flex-direction:column;align-items:stretch;padding-top:46svh;gap:32px}
+  .copy{margin-top:0}
+  .side{width:100%;margin-top:0}
+  .card+.card{margin-top:0}
+  .strip{flex-wrap:wrap;margin-top:32px}
+  .whyhead,.bento{grid-template-columns:minmax(0,1fr)}
+  .note.dark,.note.wide{grid-row:auto;grid-column:auto}
+  .note.wide{flex-direction:column;align-items:flex-start}
+  .band{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .band>div:nth-child(3){border-left:0}
+  .band>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08)}
+}
+@media (max-width:420px){.strip .ctr{display:none}.band strong{font-size:36px}}
+@media (prefers-reduced-motion:reduce){
+  .rv,.word,.up,.thumb canvas,.flow .prof,.flow .arr,.ruler i,.pop i,.arc path{transition:none!important}
+  .rings,.shim{animation:none}
+}
+</style>
+<style>
+.note.dark ul{margin:0;padding-left:18px;display:grid;gap:6px;color:#B9CFD7;font-size:14px}
+.note .when{color:var(--ice);font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.note.dark .when{color:var(--ice-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips span{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:rgba(255,255,255,.5)}
+.note.dark .chips span{border-color:rgba(255,255,255,.14);color:#B9CFD7;background:rgba(255,255,255,.05)}
+.kit{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,2fr);gap:16px;margin-top:16px}
+.kit .note{gap:20px}
+.groups{display:grid;gap:18px}
+.groups h3{font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
+.honours{list-style:none;margin:0;padding:0;display:grid}
+.honours li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.honours li:first-child{border-top:0}
+.honours li span{font:500 10px var(--mono);letter-spacing:.14em;color:var(--ice);white-space:nowrap;padding-top:4px}
+.mailrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}
+.mailrow code{font:400 clamp(22px,2.6vw,34px) var(--serif);color:var(--ink)}
+.outl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.outl a{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:12px 18px;border-radius:999px;border:1px solid var(--line)}
+.outl a:hover{background:rgba(255,255,255,.6)}
+.trust .mono{line-height:1.6}
+@media (max-width:900px){.kit{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <video id="vid" src="hero.mp4" muted autoplay playsinline preload="auto" crossorigin="anonymous" aria-label="Drone shot gliding over dark ridges toward a snow-capped glaciated summit"></video>
+  <p class="word" aria-hidden="true">Glacier</p>
+  <div class="veil"></div>
+  <button class="pill frost playbtn" id="playbtn" type="button">▶ Play intro</button>
+
+  <div class="ui">
+    <nav class="rv" style="--d:0" aria-label="Main">
+      <a class="brand" href="#hero">
+        <svg viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1 L25 23 H1Z" fill="var(--frost)"/><path d="M13 6 L21 21 H5Z" fill="var(--ice)"/><path d="M13 11 L17.5 19.5 H8.5Z" fill="var(--deep)"/><rect x="12.3" y="23" width="1.4" height="6" fill="var(--ink)"/></svg>
+        AMRIN SAZIA
+      </a>
+      <div class="links"><a href="#research">RESEARCH</a><a href="#field">FIELDWORK</a><a href="#skills">SKILLS</a><a href="#contact">CONTACT</a></div>
+      <div class="right"><a class="signin" href="https://github.com/amrin2521">GITHUB</a><a class="pill dark" href="#contact">GET IN TOUCH</a></div>
+    </nav>
+
+    <div class="stage">
+      <div class="copy">
+        <p class="eyebrow mono rv" style="--d:1">Glaciology · Applied mathematics</p>
+        <h1 class="rv" style="--d:2">Modelling how <em>glaciers move</em></h1>
+        <p class="lede rv" style="--d:3">I'm Amrin Sazia, an undergraduate researcher applying mathematical modelling, numerical methods and spatial data analysis to glaciers, polar environments and marine ecosystems.</p>
+        <div class="ctas rv" style="--d:4">
+          <a class="cta" href="#research">See my research <i aria-hidden="true">→</i></a>
+          <a class="watch" href="https://linkedin.com/in/amrin-sazia27">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="trust rv" style="--d:5">
+          <div class="avs" aria-hidden="true">
+            <span style="background:linear-gradient(135deg,var(--deep),var(--ice))"></span>
+            <span style="background:linear-gradient(135deg,var(--teal),var(--ice-2))"></span>
+            <span style="background:linear-gradient(135deg,var(--ice),var(--frost))"></span>
+          </div>
+          <span class="mono">B.A. Mathematics &amp; Environmental Geoscience</span>
+        </div>
+        <div class="cards">
+          <article class="card rv" style="--d:6">
+            <span class="mono">Profile / 01</span>
+            <div class="thumb"><canvas width="480" height="480" data-crop="0.36,0.14,0.20"></canvas><p>The summit</p></div>
+            <span class="stat">3.76 GPA</span>
+            <div class="dots"><b></b><b></b><b></b></div>
+          </article>
+          <article class="card rv" style="--d:7">
+            <span class="mono">Research / 02</span>
+            <div class="thumb"><canvas width="480" height="480" data-crop="0.72,0.28,0.20"></canvas><p>The ridge</p></div>
+            <span class="stat">5 projects</span>
+            <div class="dots"><b></b><b></b><b></b></div>
+          </article>
+        </div>
+      </aside>
+    </div>
+
+    <div class="strip rv" style="--d:8">
+      <span class="sp mono">Based in <em>Wooster, Ohio</em></span>
+      <span class="mono ctr">Graduating May 2027</span>
+      <button class="pill frost" id="replay" type="button">↺ Replay</button>
+    </div>
+  </div>
+</header>
+
+<main class="why" id="research">
+  <div class="wrap">
+    <div class="whyhead">
+      <div class="up">
+        <p class="kicker mono"><b>02</b> Research — what I work on</p>
+        <h2>Let's talk about glaciers and <em>mathematical models.</em></h2>
+      </div>
+      <p class="up" style="--d:1">I start with a question about how an environmental system behaves: why one tidewater glacier retreats while another advances under a similar climate, or whether phytoplankton growth depends on the light they saw earlier. Then I build the mathematical or numerical model that can test it. Seeing glaciers in the High Arctic on fieldwork in Svalbard is what turned my questions towards glacier dynamics. My research interests are glaciology, polar environments, paleoclimatology, climate modelling and numerical analysis.</p>
+    </div>
+
+    <div class="bento">
+      <article class="note dark up">
+        <span class="mono">Note 01 · Senior Independent Study</span>
+        <span class="when">Aug 2026 – now · Advisor: Dr. Gregory Wiles</span>
+        <h3>Wolverine Glacier ice-flow model</h3>
+        <ul>
+          <li>Built an ice-flow model of Wolverine Glacier, Alaska, in Python (Icepack) from USGS elevation and ice-thickness data.</li>
+          <li>Compared shallow-ice and ice-stream approximations and tested sensitivity to ice temperature and surface smoothing.</li>
+          <li>Validated velocities against NASA ITS_LIVE: the flow is dominated by sliding.</li>
+          <li>Now running advance-and-retreat simulations driven by surface mass balance, towards climate reconstructions constrained by tree rings.</li>
+        </ul>
+        <svg class="flow" viewBox="0 0 400 260" aria-label="A row of stakes across a glacier, straight at first and bent downstream later as the centre flows faster">
+          <path d="M20 20 Q200 60 380 20 L380 240 Q200 200 20 240Z" fill="#16323E"/>
+          <path d="M40 60 L360 60" stroke="#5E7F8C" stroke-width="2" stroke-dasharray="4 6"/>
+          <g fill="#5E7F8C"><circle cx="40" cy="60" r="4"/><circle cx="120" cy="60" r="4"/><circle cx="200" cy="60" r="4"/><circle cx="280" cy="60" r="4"/><circle cx="360" cy="60" r="4"/></g>
+          <path class="prof" d="M40 70 C110 150 290 150 360 70" stroke="#8FD0E4" stroke-width="3" fill="none"/>
+          <g class="arr" stroke="#8FD0E4" stroke-width="2" fill="none" stroke-linecap="round"><path d="M200 70 V120 M193 112 L200 121 L207 112"/><path d="M120 70 V100 M114 93 L120 101 L126 93"/><path d="M280 70 V100 M274 93 L280 101 L286 93"/></g>
+          <g font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="1.5" fill="#8FB0BD"><text x="40" y="48">STAKES</text><text x="236" y="168">FLOW PROFILE</text><text x="40" y="226">ICE FLOW ↓</text></g>
+        </svg>
+      </article>
+
+      <article class="note up" style="--d:1">
+        <span class="mono">Note 02 · WHOI Summer Student Fellow</span>
+        <span class="when">May – Aug 2026 · Advisor: Dr. Michael Neubert</span>
+        <h3>Synechococcus population dynamics</h3>
+        <p>Extended a size-structured matrix model so past light exposure shapes growth, through a kernel-weighted light-history term, then fitted it to observed cell-size distributions with bounded optimisation.</p>
+        <div class="chips"><span>Matrix models</span><span>Optimisation</span><span>Python</span></div>
+      </article>
+
+      <article class="note up" style="--d:2">
+        <span class="mono">Note 03 · Junior Independent Study</span>
+        <span class="when">Jan – May 2026 · Advisor: Dr. Gregory Wiles</span>
+        <h3>Dynamics of tidewater glaciers</h3>
+        <p>Why do tidewater glaciers advance, retreat or hold still under similar climates? I compared Columbia and Kronebreen with Hubbard and Storisstraumen using ITS_LIVE velocities.</p>
+        <p class="lesson mono">→ Presented as a research poster</p>
+      </article>
+
+      <article class="note wide up" style="--d:3">
+        <svg class="rings" viewBox="0 0 150 150" aria-hidden="true">
+          <circle cx="75" cy="75" r="70" fill="none" stroke="var(--frost)" stroke-width="10"/>
+          <circle cx="75" cy="75" r="54" fill="none" stroke="var(--ice-2)" stroke-width="10" stroke-dasharray="40 8"/>
+          <circle cx="75" cy="75" r="38" fill="none" stroke="var(--ice)" stroke-width="10" stroke-dasharray="22 6"/>
+          <circle cx="75" cy="75" r="20" fill="var(--deep)"/>
+          <circle cx="68" cy="68" r="5" fill="#fff" opacity=".7"/>
+        </svg>
+        <div style="display:grid;gap:10px">
+          <span class="mono">Note 04 · Research Assistant, MCS</span>
+          <span class="when">Feb – Aug 2025 · Advisor: Dr. Michael Bush</span>
+          <h3>Reaction–advection–diffusion modelling</h3>
+          <p>Compact finite-difference methods in Python for 2D nonlinear PDEs, solved with matrix-exponential integration and Picard iteration and validated against an analytical test problem. Presented at the Joint Mathematics Meetings 2026; manuscript in preparation for submission.</p>
+        </div>
+      </article>
+
+      <article class="note up" style="--d:1">
+        <span class="mono">Note 05 · Research Assistant, MCS</span>
+        <span class="when">Jan 2024 – May 2025 · Advisor: Dr. Qimin Huang</span>
+        <h3>Phage therapy modelling</h3>
+        <p>ODE models of phage–bacteria interactions, analysed in R and Mathematica through time series, phase portraits, bifurcations and parameter sensitivity.</p>
+        <div class="chips"><span>ODEs</span><span>R</span><span>Mathematica</span></div>
+      </article>
+
+      <article class="note wide up" id="field" style="--d:2;align-items:stretch">
+        <div style="display:grid;gap:10px;flex:1">
+          <span class="mono">Note 06 · Fieldwork · Fall 2025</span>
+          <h3>Svalbard and the Wadden Sea</h3>
+          <p>On DIS Copenhagen's Environmental Science of the Arctic programme, I worked on glaciers and permafrost around Longyearbyen, measuring albedo and soil temperature, and studied krill and copepods in Arctic food webs. In Ribe, Fanø and Esbjerg I studied tidal-flat dynamics in the Wadden Sea and excavated marine fossils.</p>
+        </div>
+        <div style="display:grid;gap:10px;flex:1;align-content:start">
+          <span class="mono">Coursework</span>
+          <div class="chips" style="margin-top:0"><span>Numerical analysis</span><span>Differential equations</span><span>Real analysis</span><span>Linear algebra</span><span>Scientific computing</span><span>Arctic glaciology</span><span>Polar biology</span><span>Hydrology</span></div>
+        </div>
+      </article>
+    </div>
+
+    <section class="band up" aria-label="Key figures">
+      <div>
+        <span class="mono">GPA</span>
+        <strong>3.76</strong>
+        <div class="ruler"><i style="--w:94%"></i></div>
+        <small>Out of 4.00, Mathematics &amp; Environmental Geoscience</small>
+      </div>
+      <div>
+        <span class="mono">Research</span>
+        <strong>5 projects</strong>
+        <div class="pop"><i style="transition-delay:.2s"></i><i style="transition-delay:.35s"></i><i style="transition-delay:.5s"></i><i style="transition-delay:.65s"></i><i style="transition-delay:.8s"></i></div>
+        <small>Glaciers, oceans and differential equations</small>
+      </div>
+      <div>
+        <span class="mono">Furthest north</span>
+        <strong>78° N</strong>
+        <div class="shim"></div>
+        <small>Arctic fieldwork in Longyearbyen, Svalbard</small>
+      </div>
+      <div>
+        <span class="mono">Presented</span>
+        <strong class="gold">JMM 2026</strong>
+        <svg class="arc" viewBox="0 0 160 40" aria-hidden="true"><path d="M4 36 Q80 -16 156 36" stroke="var(--ice-2)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <small>Undergraduate research poster, Washington, DC</small>
+      </div>
+    </section>
+
+    <section class="kit" id="skills" aria-label="Skills and honours">
+      <article class="note up">
+        <span class="mono">Honours &amp; leadership</span>
+        <ul class="honours">
+          <li>WHOI Summer Student Fellowship<span>2026</span></li>
+          <li>Donald R. Coates Endowed Geology Scholarship<span>2026–27</span></li>
+          <li>Women's Advisory Board Scholarship<span>2026–27</span></li>
+          <li>President, Pi Mu Epsilon Math Honor Society<span>2025 – now</span></li>
+          <li>Dean's List, The College of Wooster<span>2023 – now</span></li>
+          <li>Mathematics tutor, multivariable calculus &amp; linear algebra<span>2024–26</span></li>
+          <li>Economics tutor, principles of economics<span>2024</span></li>
+        </ul>
+      </article>
+      <article class="note up" style="--d:1">
+        <span class="mono">Technical skills &amp; languages</span>
+        <div class="groups" id="groups"></div>
+      </article>
+    </section>
+
+    <div class="close up" id="contact">
+      <p>Working on glaciers, polar environments or numerical models? Let's talk.</p>
+      <div class="mailrow">
+        <code id="email">asazia27@wooster.edu</code>
+        <button class="cta" id="copy" type="button" style="border:0;cursor:pointer">Copy email <i aria-hidden="true">→</i></button>
+      </div>
+      <div class="outl"><a href="https://linkedin.com/in/amrin-sazia27">LinkedIn ↗</a><a href="https://github.com/amrin2521">GitHub ↗</a></div>
+    </div>
+  </div>
+  <footer><span class="mono">© 2026 Amrin Sazia</span><span class="mono">Watercolour · hiking · nature photography · baking</span></footer>
+</main>
+
+<script>
+{
+  /* ---------- timeline (seconds into the clip) ---------- */
+  const REVEAL_AT = 3.0;   // the camera has cleared the near ridge and the summit sits behind the word: UI reveals
+  const SETTLE_AT = 10.5;  // the dark crags on the right start rising into the word: fade it out
+  const HARD_TIMEOUT = 12; // reveal anyway if the video never loads
+
+  const hero = document.getElementById('hero');
+  const vid = document.getElementById('vid');
+  const playBtn = document.getElementById('playbtn');
+  const thumbs = [...document.querySelectorAll('.thumb canvas')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement.style;
+  let started = false, sampled = false;
+
+  /* match the page to the footage: sky colour → word colour */
+  function sample() {
+    if (sampled || vid.readyState < 2) return;
+    sampled = true;
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = 1;
+      const x = c.getContext('2d', {willReadFrequently: true});
+      const w = vid.videoWidth, h = vid.videoHeight;
+      x.drawImage(vid, w*.94, h*.12, w*.04, h*.04, 0, 0, 1, 1);
+      const [r, g, b] = x.getImageData(0, 0, 1, 1).data;
+      const lift = v => Math.round(v + (255 - v)*.55);   // lighten blend: word must sit above the sky
+      root.setProperty('--sky', `rgb(${r},${g},${b})`);
+      root.setProperty('--ghost', `rgb(${lift(r)},${lift(g)},${lift(b)})`);
+    } catch (e) { /* file:// pages can't read pixels: keep the CSS values */ }
+  }
+
+  /* card thumbnails: crops of the current (final) frame */
+  function drawThumbs() {
+    if (vid.readyState < 2) return;
+    const w = vid.videoWidth, h = vid.videoHeight;
+    thumbs.forEach(tc => {
+      const [x, y, sz] = tc.dataset.crop.split(',').map(Number);
+      try { tc.getContext('2d').drawImage(vid, x*w, y*h, sz*w, sz*w, 0, 0, tc.width, tc.height); tc.classList.add('on'); } catch (e) {}
+    });
+  }
+
+  function reveal() {
+    if (hero.classList.contains('is-revealed')) return;
+    hero.classList.add('is-revealed');
+    drawThumbs();
+  }
+  function settle() { hero.classList.add('is-settled'); }
+
+  function begin() {
+    if (started) return;
+    started = true;
+    sample();
+    if (reduce) {
+      vid.pause();
+      const end = () => { hero.classList.add('is-revealed', 'is-settled'); drawThumbs(); };
+      vid.addEventListener('seeked', end, {once: true});
+      vid.currentTime = Math.max(0, (vid.duration || 14) - .05);
+      return;
+    }
+    vid.muted = true;
+    const p = vid.play();
+    if (p && p.catch) p.then(() => hero.classList.add('is-playing')).catch(() => { if (vid.paused) playBtn.classList.add('show'); });
+    else hero.classList.add('is-playing');
+  }
+
+  vid.muted = true;
+  vid.addEventListener('loadeddata', begin);
+  vid.addEventListener('playing', () => { hero.classList.add('is-playing'); playBtn.classList.remove('show'); });
+  vid.addEventListener('timeupdate', () => {
+    if (!vid.paused) playBtn.classList.remove('show');
+    if (vid.currentTime >= REVEAL_AT) reveal();
+    if (vid.currentTime >= SETTLE_AT) settle();
+  });
+  vid.addEventListener('ended', () => { reveal(); settle(); drawThumbs(); });
+  vid.addEventListener('error', () => { playBtn.classList.remove('show'); hero.classList.add('is-playing'); reveal(); });
+  playBtn.addEventListener('click', () => { vid.muted = true; vid.play().catch(() => {}); });
+  setTimeout(() => { if (vid.readyState < 2) { hero.classList.add('is-playing'); reveal(); } }, HARD_TIMEOUT*1000);
+  if (vid.readyState >= 2) begin();
+
+  document.getElementById('replay').addEventListener('click', () => {
+    hero.classList.remove('is-revealed', 'is-settled', 'is-playing');
+    thumbs.forEach(tc => tc.classList.remove('on'));
+    started = false;
+    vid.currentTime = 0;
+    if (reduce) { begin(); return; }
+    void hero.offsetWidth;
+    started = true;
+    vid.muted = true;
+    vid.play().catch(() => { if (vid.paused) playBtn.classList.add('show'); });
+  });
+
+  /* ---------- skills ---------- */
+  const groups = [
+    ['Programming', ['Python', 'R', 'Mathematica']],
+    ['Modelling', ['ODE / PDE systems', 'Numerical analysis', 'Finite differences', 'Icepack ice-flow modelling', 'Parameter estimation', 'Population dynamics']],
+    ['GIS & spatial analysis', ['ArcGIS', 'QGIS', 'Google Earth Pro', 'Spatial data visualisation']],
+    ['Languages', ['Bengali (native)', 'English (fluent)', 'Urdu (fluent)', 'Arabic (basic)']]
+  ];
+  document.getElementById('groups').innerHTML = groups.map(([h, l]) => `<div><h3>${h}</h3><div class="chips">${l.map(x => `<span>${x}</span>`).join('')}</div></div>`).join('');
+
+  const copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', async () => {
+    const label = copyBtn.firstChild;
+    try { await navigator.clipboard.writeText(document.getElementById('email').textContent); label.textContent = 'Copied '; }
+    catch (e) { label.textContent = 'Select the address to copy '; }
+    setTimeout(() => { label.textContent = 'Copy email '; }, 2000);
+  });
+
+  /* ---------- below the fold ---------- */
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }), {threshold: .18});
+  document.querySelectorAll('.up').forEach(el => obs.observe(el));
+}
+</script>
+</body>
+</html>
