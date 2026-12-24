@@ -12,7 +12,7 @@
 :root{
   color-scheme:light;
   --bg:#E4ECEE; --paper:#F4F6F3; --ink:#0E1E26; --ink-2:#2C3F49; --ink-3:#4E626C;
-  --line:rgba(14,30,38,.14); --ghost:#B7D7ED; --sky:#5FA6D8; --veil:#08131D; --hi:#EEF5F8; --hi-2:#B9CDD8;
+  --line:rgba(14,30,38,.14); --ghost:#D6DFED; --sky:#5FA6D8; --veil:#08131D; --hi:#EEF5F8; --hi-2:#B9CDD8;
   --deep:#1B4B66; --ice:#2F8FB5; --ice-2:#8FD0E4; --teal:#1E7C80; --frost:#CFE7EF;
   --panel:#0D1B22; --panel-2:#162A33;
   --ease:cubic-bezier(.2,.7,.1,1);
@@ -468,24 +468,7 @@ h2 em{--c1:#1B4B66;--c2:#3C9CC0}
   const playBtn = document.getElementById('playbtn');
   const thumbs = [...document.querySelectorAll('.thumb canvas')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const root = document.documentElement.style;
-  let started = false, sampled = false;
-
-  /* match the page to the footage: sky colour → word colour */
-  function sample() {
-    if (sampled || vid.readyState < 2) return;
-    sampled = true;
-    try {
-      const c = document.createElement('canvas'); c.width = c.height = 1;
-      const x = c.getContext('2d', {willReadFrequently: true});
-      const w = vid.videoWidth, h = vid.videoHeight;
-      x.drawImage(vid, w*.94, h*.12, w*.04, h*.04, 0, 0, 1, 1);
-      const [r, g, b] = x.getImageData(0, 0, 1, 1).data;
-      const lift = v => Math.round(v + (255 - v)*.55);   // lighten blend: word must sit above the sky
-      root.setProperty('--sky', `rgb(${r},${g},${b})`);
-      root.setProperty('--ghost', `rgb(${lift(r)},${lift(g)},${lift(b)})`);
-    } catch (e) { /* file:// pages can't read pixels: keep the CSS values */ }
-  }
+  let started = false;
 
   /* card thumbnails: crops of the current (final) frame */
   function drawThumbs() {
@@ -507,7 +490,6 @@ h2 em{--c1:#1B4B66;--c2:#3C9CC0}
   function begin() {
     if (started) return;
     started = true;
-    sample();
     if (reduce) {
       vid.pause();
       const end = () => { hero.classList.add('is-revealed', 'is-settled'); drawThumbs(); };
